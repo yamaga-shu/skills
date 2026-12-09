@@ -1,13 +1,14 @@
 ---
 name: plan-from-issue
 description: issue の本文とコメントを読み、コードを調べて、git-convention に沿ったコミット単位の実装計画を立てる。計画を左右する不明点だけを確認し、承認した計画を issue のコメントに残す。そのまま implement-from-issue で実装に進める。
-argument-hint: "<issue番号>"
+argument-hint: "<issue番号> [--max-lines <行数>]"
 disable-model-invocation: true
 ---
 
 引数: $ARGUMENTS
 
 引数の先頭の数字を issue 番号として扱う。無ければ、始める前にユーザーに聞く。
+`--max-lines <行数>` があれば、github-convention の分割の基準行数をその値にする。AGENTS.md の上書きより優先する。
 
 開始前に Skill ツールで "grilling"、"git-convention"、"github-convention"、"doc-convention" を 1 つずつ読み込む。
 同じセッションで既に読み込んだものは読み直さない。1 回の呼び出しに複数の名前を渡さない。

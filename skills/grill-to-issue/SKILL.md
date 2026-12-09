@@ -1,13 +1,14 @@
 ---
 name: grill-to-issue
 description: 既存の issue と PR を踏まえて、起票したい issue の内容をインタビューで固め、GitHub に issue を立てる。設計を詰めることは起票後の grill-with-docs に委ねる。
-argument-hint: "[テーマ]"
+argument-hint: "[テーマ] [--max-lines <行数>]"
 disable-model-invocation: true
 ---
 
 引数: $ARGUMENTS
 
-引数があれば、起票したい issue のテーマとして扱う。無ければ、一覧の確認を終えてから最初のラウンドで聞く。
+`--max-lines <行数>` があれば、github-convention の分割の基準行数をその値にする。AGENTS.md の上書きより優先する。
+残りの引数があれば、起票したい issue のテーマとして扱う。無ければ、一覧の確認を終えてから最初のラウンドで聞く。
 
 開始前に Skill ツールで "grilling"、"github-convention" を 1 つずつ読み込む。
 同じセッションで既に読み込んだものは読み直さない。1 回の呼び出しに複数の名前を渡さない。
