@@ -100,9 +100,10 @@ Claude Code ではローカルの同名スキルが bundled command を置き換
 
 ## リポジトリ固有の設定
 
-スキルは用語集や ADR の置き場所、ブランチ名の形式やコミットメッセージの言語に既定値を持つ。
+スキルは用語集や ADR の置き場所、ブランチ名の形式やコミットメッセージの言語、issue の分割の基準行数に既定値を持つ。
 リポジトリで変える場合は、ルートの AGENTS.md に書く。AGENTS.md が無いリポジトリでは、ルートの CLAUDE.md に書く。
-書き方は doc-convention の「正本の表」、git-convention の「前提」を参照。
+書き方は doc-convention の「正本の表」、git-convention と github-convention の「前提」を参照。
+issue の分割の基準行数は、`grill-to-issue` と `plan-from-issue` の引数 `--max-lines <行数>` でその回だけ変えることもでき、引数が AGENTS.md より優先する。
 既定ブランチは git-convention の手順で検出するので設定しない。
 
 スキルは AGENTS.md を明示的に読み、無ければ CLAUDE.md を読むので、エージェントがどちらも自動で読み込まなくても上書きは効く。

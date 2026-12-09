@@ -1,7 +1,7 @@
 ---
 name: plan-from-issue
 description: issue の本文とコメントを読み、コードを調べて、git-convention に沿ったコミット単位の実装計画を立てる。計画を左右する不明点だけを確認し、承認した計画を issue のコメントに残す。そのまま implement-from-issue で実装に進める。
-argument-hint: "<issue番号>"
+argument-hint: "<issue番号> [--max-lines <行数>]"
 disable-model-invocation: true
 ---
 
@@ -9,6 +9,7 @@ disable-model-invocation: true
 Claude Code では `$ARGUMENTS`、Codex では依頼文から読み取る。
 
 引数の先頭の数字を issue 番号として扱う。無ければ、始める前にユーザーに聞く。
+`--max-lines <行数>` があれば、github-convention の分割の基準行数をその値にする。AGENTS.md の上書きより優先する。
 
 開始前に[grilling](../grilling/SKILL.md)、[git-convention](../git-convention/SKILL.md)、[github-convention](../github-convention/SKILL.md)、[doc-convention](../doc-convention/SKILL.md)、[workflow-tier](../workflow-tier/SKILL.md) の指示を読み込む。
 Claude Code では Skill ツールで 1 つずつ読み込み、Codex ではリンク先の `SKILL.md` を読む。
