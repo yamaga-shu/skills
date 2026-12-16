@@ -1,0 +1,3 @@
+interface:
+  display_name: "Consulting PPTX"
+  short_description: "スライド設計規約と機械チェックでデッキを組み、PDF や PPTX にする"

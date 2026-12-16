@@ -19,6 +19,7 @@
 | [git-convention](skills/git-convention/SKILL.md) | モデルとユーザー | ブランチ名とコミットメッセージの規約 |
 | [github-convention](skills/github-convention/SKILL.md) | モデルとユーザー | issue と PR の書き方、gh コマンドでの本文の渡し方 |
 | [workflow-tier](skills/workflow-tier/SKILL.md) | モデルとユーザー | issue を軽微、通常、大型に分け、区分ごとに通す工程を決める |
+| [consulting-pptx-skill](skills/consulting-pptx-skill/SKILL.md) | モデルとユーザー | スライド設計規約と機械チェックで HTML のデッキを組み、PDF や編集できる PPTX にする |
 
 `grill-to-issue` で issue を立て、`grill-with-docs` でその issue の設計を詰め、
 `plan-from-issue` で実装計画を立て、`implement-from-issue` で計画どおりに実装して PR を出す、
@@ -47,6 +48,21 @@
 
 `grilling`、`domain-modeling`、`grill-with-docs` は [mattpocock/skills](https://github.com/mattpocock/skills) を
 日本語に改訂し、`doc-convention` への依存を加えたもの（原著: MIT License, Copyright (c) 2026 Matt Pocock）。
+
+## consulting-pptx-skill の出典と改変
+
+`consulting-pptx-skill` は [carnot-tech/jinba-consulting-pptx-skill](https://github.com/carnot-tech/jinba-consulting-pptx-skill) の、MIT License で公開されていた最後の版（コミット `1d62cd1`）を改変したもの（原著: MIT License, Copyright (c) 2026 Carnot AI Inc.）。
+Carnot AI Inc. の公式版ではなく、改変版についての問い合わせは原著ではなくこのリポジトリの issue で受ける。
+商標の扱いは同梱の [TRADEMARK.md](skills/consulting-pptx-skill/TRADEMARK.md) に従い、Jinba・Carnot を名前に含めない。
+原著はその後 PolyForm Noncommercial 1.0.0 に変わったため、`1d62cd1` より後の版は取り込まない。
+
+原著から変えた点は次のとおり。
+
+- Codex 向けの `agents/openai.yaml` を足した
+- スキルの README の冒頭に、改変版であることを書いた
+
+使う前に、入れた先のスキルのディレクトリで `npm run setup` を実行し、`python-pptx`、`Pillow`、poppler（`pdftoppm`）を入れる。
+手順はスキルの README の「セットアップ」を参照する。
 
 ## インストール
 
