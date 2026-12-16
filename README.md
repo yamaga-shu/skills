@@ -53,7 +53,7 @@
 
 `consulting-pptx-skill` は [carnot-tech/jinba-consulting-pptx-skill](https://github.com/carnot-tech/jinba-consulting-pptx-skill) の、MIT License で公開されていた最後の版（コミット `1d62cd1`）を改変したもの（原著: MIT License, Copyright (c) 2026 Carnot AI Inc.）。
 Carnot AI Inc. の公式版ではなく、改変版についての問い合わせは原著ではなくこのリポジトリの issue で受ける。
-商標の扱いは同梱の [TRADEMARK.md](skills/consulting-pptx-skill/TRADEMARK.md) に従い、Jinba・Carnot を名前に含めない。
+商標の扱いは同梱の [TRADEMARK.md](skills/consulting-pptx-skill/TRADEMARK.md) に従い、Jinba と Carnot を名前に含めない。
 原著はその後 PolyForm Noncommercial 1.0.0 に変わったため、`1d62cd1` より後の版は取り込まない。
 
 原著から変えた点は次のとおり。
@@ -63,8 +63,8 @@ Carnot AI Inc. の公式版ではなく、改変版についての問い合わ�
 - Google スライドに取り込むと表の罫線が消えるのを防ぐ `scripts/fix_borders.py` とそのテストを足し、SKILL.md の PPTX の節で使い方を案内した
 - 顧客に出す資料の規約（Jinba に触れない、制作クレジットを置かない、配色はネイビーを既定にする）を `local/slide-rules.local.md` に置き、`.gitignore` から外して配るようにした
 
-使う前に、入れた先のスキルのディレクトリで `npm run setup` を実行し、`python-pptx`、`Pillow`、poppler（`pdftoppm`）を入れる。
-手順はスキルの README の「セットアップ」を参照する。
+使う前に、入れた先のスキルのディレクトリで、スキルの README の「セットアップ」の手順2と手順3を行う。
+手順1の clone は原著の最新版を入れるので行わない。
 
 ## インストール
 
