@@ -90,11 +90,17 @@ gh issue list --state all --limit 20 --search "<テーマのキーワード>" --
 
 - タイトルと本文は github-convention に従う。本文はヒアドキュメントで渡す
 - ラベルは一覧から読み取った慣習に従い、`--label` で付ける。合うラベルが無ければ付けない
+- 全文を提示するときに、実装を issue-autopilot に任せるかもあわせて聞く。
+  任せるなら `--label autopilot-ready` を付けて立てる。リポジトリにラベルが無ければ、先に `gh label create autopilot-ready` で作る。
+  親 issue は PR を持たないので、聞かずにラベルを付けない。
+  区分が通常か大型の issue は、ユーザーが実装計画を書いた時点から issue-autopilot が拾う。
+  ラベルの意味と、issue-autopilot が拾う条件は issue-autopilot スキルが決める
 - sub-issue として立てるときは `--parent <親の番号>` を付ける。親を先に立て、その番号を使う
 - リポジトリに `.github/ISSUE_TEMPLATE/` があれば、github-convention に従いその構成を優先する
 
 起票したら issue の URL を示し、workflow-tier の区分ごとの工程に従って次のスキルを案内する。
 
-- 軽微なら `implement-from-issue` スキル（issue 番号を指定）
+- 軽微なら `implement-from-issue` スキル（issue 番号を指定）。
+  `autopilot-ready` を付けたなら、issue-autopilot が拾うことを伝え、二重に着手しないよう implement-from-issue は案内しない
 - 通常なら `plan-from-issue` スキル（issue 番号を指定）。「決定」が計画に足りないなら先に `grill-with-docs` スキル
 - 大型なら `grill-with-docs` スキル（issue 番号を指定）
