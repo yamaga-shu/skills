@@ -1,6 +1,6 @@
 ---
 name: issue-autopilot
-description: 次の一件を繰り返す。ユーザーが automerge ラベルで承認し CI が通った PR をマージし、既定ブランチを最新にし、ユーザーの実装計画がある issue を番号の若い順に一つ選んで sub-agent に実装させ、PR を出す。Claude Code では /loop で 5 分ごとに呼ぶ。ローカルにこのスキルが作っていない変更があれば、ループを止め、推奨の対応を添えて質問する。
+description: 次の一件を繰り返す。ユーザーが automerge ラベルで承認し CI が通った PR をマージし、既定ブランチを最新にし、実装できる issue（ユーザーの実装計画があり、先行の issue が閉じ、まだ誰も着手していないもの）のうち番号が最も小さいものを sub-agent に実装させ、PR を出す。Claude Code では /loop で 5 分ごとに呼ぶ。ローカルにこのスキルが作っていない変更があれば、ループを止め、推奨の対応を添えて質問する。
 argument-hint: "[--auto-approve]"
 disable-model-invocation: true
 ---
