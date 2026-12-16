@@ -93,7 +93,6 @@ gh issue list --state all --limit 20 --search "<テーマのキーワード>" --
 - 全文を提示するときに、実装を issue-autopilot に任せるかもあわせて聞く。
   任せるなら `--label autopilot-ready` を付けて立てる。リポジトリにラベルが無ければ、先に `gh label create autopilot-ready` で作る。
   親 issue は PR を持たないので、聞かずにラベルを付けない。
-  区分が通常か大型の issue は、ユーザーが実装計画を書いた時点から issue-autopilot が拾う。
   ラベルの意味と、issue-autopilot が拾う条件は issue-autopilot スキルが決める
 - sub-issue として立てるときは `--parent <親の番号>` を付ける。親を先に立て、その番号を使う
 - リポジトリに `.github/ISSUE_TEMPLATE/` があれば、github-convention に従いその構成を優先する
