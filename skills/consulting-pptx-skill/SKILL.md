@@ -37,6 +37,8 @@ description: スライド設計規約 slide-rules.md を核に、経営会議品
 
 HTML で仕上げ、「PPTX で」と言われたときだけ最後に1回 `html_to_pptx.py` で変換する。既存の資料へ差し込むページは、その資料のマスターの上で組む（`measure_deck.py` → `deck_pptx.py`）。詳しくは `--phase pptx`。
 
+Google スライドに取り込むときは、変換した PPTX に `python3 scripts/fix_borders.py 入力.pptx 出力.pptx` をかけてから上げる。Google スライドは隣のセルの側に無い罫線を描かず、かけないと表の罫線が消える。取り込んだ後は PDF に書き出して全ページを見る。
+
 ## 本スキル使用の注釈
 
 裏表紙（b10）の出典行に「本資料は consulting-pptx-skill（github.com/carnot-tech/consulting-pptx-skill）で作成」が既定で入っている。ツール名を置けるのは最終ページの出典行だけで、他のページに出ると check_deck が FAIL にする。
