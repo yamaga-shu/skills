@@ -1,0 +1,5 @@
+interface:
+  display_name: "Issue Autopilot"
+  short_description: "承認済み PR のマージと、計画済み issue の実装を一件ずつ繰り返す"
+policy:
+  allow_implicit_invocation: false
