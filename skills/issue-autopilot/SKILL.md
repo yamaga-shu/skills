@@ -1,6 +1,6 @@
 ---
 name: issue-autopilot
-description: 次の一件を繰り返す。ユーザーが automerge ラベルで承認し CI が通った PR をマージし、既定ブランチを最新にし、実装できる issue（ユーザーの実装計画があり、先行の issue が閉じ、まだ誰も着手していないもの）のうち番号が最も小さいものを sub-agent に実装させ、PR を出す。Claude Code では /loop で 5 分ごとに呼ぶ。ローカルにこのスキルが作っていない変更があれば、ループを止め、推奨の対応を添えて質問する。
+description: 次の一件を繰り返す。ユーザーが automerge ラベルで承認し CI が通った PR をマージし、既定ブランチを最新にし、実装できる issue（ユーザーが立てて実装計画を書き、親 issue でなく、先行の issue が閉じ、まだ誰も着手していないもの）のうち番号が最も小さいものを sub-agent に実装させ、PR を出す。Claude Code では /loop で 5 分ごとに呼ぶ。ローカルにこのスキルが作っていない変更があれば、ループを止め、推奨の対応を添えて質問する。
 argument-hint: "[--auto-approve]"
 disable-model-invocation: true
 ---
@@ -61,7 +61,8 @@ GitHub の Approve を使わないのは、PR の作成者とユーザーが同�
 
 head: <完全な SHA>
 
-差分と PR のタイトル、本文を確認し、問題がなければ `automerge` ラベルを付けてください。CI が通ればマージします。
+差分と PR のタイトル、本文を確認し、問題がなければ `automerge` ラベルを付けてください。
+CI が通ればマージします。
 ```
 
 承認が有効なのは、次をすべて満たすときである。
@@ -96,7 +97,8 @@ PR 本文の「確認方法」には、workflow-tier に従い、PR の承認の
 ## 一巡の流れ
 
 段を上から順に進める。
-ある段で待つことになったら、その一巡を終える。止まる事態になったら「止まるとき」に従う。
+ある段で待つことになったら、その一巡を終える。
+止まる事態になったら「止まるとき」に従う。
 このスキルと、読み込んだスキルがユーザーに聞くとする場面は、すべて止まる事態として扱う。
 
 ### 1. ローカルの状態を確かめる
@@ -177,7 +179,8 @@ gh pr checks <番号> --json name,bucket,link,startedAt
 
 head が既定ブランチの最新を含むかは `git merge-base --is-ancestor origin/<既定ブランチ> <headRefOid>` で確かめる。
 ブランチ保護が無いリポジトリでは、古い base の上で通った CI のままマージできてしまうためである。
-終了コードが 0 なら含み、1 なら含まない。それ以外は head をまだ取得していないので待つ。
+終了コードが 0 なら含み、1 なら含まない。
+それ以外は head をまだ取得していないので待つ。
 
 #### マージする
 
@@ -224,7 +227,7 @@ gh issue list --state open --limit 200 --author <ユーザー> --search "sort:cr
 ```
 
 `--author` で、ユーザーが立てた issue だけに絞る。
-次をすべて満たす最も若い番号の issue を実装する。
+次をすべて満たす issue のうち、番号が最も小さいものを実装する。
 
 - ユーザーが書いた「## 実装計画」コメントがある。
   計画を立てない区分の軽微の issue も、ユーザーが plan-from-issue で計画を残すまで対象にしない
@@ -252,7 +255,9 @@ gh issue list --state open --limit 200 --author <ユーザー> --search "sort:cr
 | PR 前のレビューと整理（code-review、simplify） | 段階ごとに別の sub-agent |
 | push、PR を出す | ループのセッション |
 
-sub-agent は会話の履歴を引き継がない新しいものを使う。Claude Code では Agent ツールの general-purpose を前景で使い、fork は使わない。Codex では新しい `codex exec` を使う。
+sub-agent は会話の履歴を引き継がない新しいものを使う。
+Claude Code では Agent ツールの general-purpose を前景で使い、fork は使わない。
+Codex では新しい `codex exec` を使う。
 sub-agent は別の sub-agent を起動できないので、レビューと整理の段階もループのセッションから起動する。
 
 implement-from-issue の指示のうち、このスキルでは次の三点を変える。
@@ -293,7 +298,8 @@ implement-from-issue の指示のうち、このスキルでは次の三点を�
 
 止まるときは、次の順に行う。
 
-1. ループの予定を消す。Claude Code では `/loop` が作った予定を CronList で探し、CronDelete で消す。
+1. ループの予定を消す。
+   Claude Code では `/loop` が作った予定を CronList で探し、CronDelete で消す。
    答えを待つあいだに次の一巡が走ると、同じ質問を繰り返したり、半端な状態の上で作業を進めたりするためである
 2. 何が起きたか、どの issue と PR か、推奨の対応と選択肢を示してユーザーに聞き、通知する
 3. 答えに従って状態を直したら、ループを作り直してよいかを聞き、よければ同じ間隔と引数で作り直す
