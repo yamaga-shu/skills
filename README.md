@@ -9,6 +9,7 @@
 | [grill-with-docs](skills/grill-with-docs/SKILL.md) | ユーザーのみ | issue 番号を受け取り、その issue の計画や設計を徹底的にインタビューし、用語集と ADR を書きながら決定を issue に記録する |
 | [plan-from-issue](skills/plan-from-issue/SKILL.md) | ユーザーのみ | issue 番号を受け取り、本文、コメント、コードを読んで、git-convention のコミット単位に沿った実装計画を立て、承認後に issue のコメントに残す。計画を左右する不明点だけを確認する |
 | [implement-from-issue](skills/implement-from-issue/SKILL.md) | モデルとユーザー | issue の実装計画に従って実装し、区分に応じたレビューと簡素化を経て PR を出す |
+| [issue-autopilot](skills/issue-autopilot/SKILL.md) | ユーザーのみ | 実装計画のある issue を番号の若い順に一件ずつ sub-agent に実装させて PR を出し、ユーザーが `automerge` ラベルで承認して CI が通ったらマージする。Claude Code の `/loop` で繰り返す |
 | [code-review](skills/code-review/SKILL.md) | モデルとユーザー | 変更、PR、ブランチ、パスの正しさを根拠付きでレビューする。`--fix` を指定した場合だけ修正し検証する |
 | [simplify](skills/simplify/SKILL.md) | モデルとユーザー | 変更コードを4観点で整理し、振る舞いを保って修正と検証を行う |
 | [grilling](skills/grilling/SKILL.md) | モデルとユーザー | 設計ツリーをラウンド単位で質問するインタビューの手順 |
@@ -29,7 +30,7 @@
 この流れを全部通すのは区分が大型の issue である。
 `grill-to-issue` が issue を軽微、通常、大型に分け、区分に応じて省く工程は `workflow-tier` が決める。
 
-`grill-to-issue`、`grill-with-docs`、`plan-from-issue`、`implement-from-issue`、`domain-design`、`code-review`、`simplify` は単体では動かない。
+`grill-to-issue`、`grill-with-docs`、`plan-from-issue`、`implement-from-issue`、`issue-autopilot`、`domain-design`、`code-review`、`simplify` は単体では動かない。
 入口ごとに、次のスキルを一緒に入れる。
 表は、その入口から読み込まれうるスキルをすべて含めた閉じた集合である。
 
@@ -39,6 +40,7 @@
 | `grill-with-docs` | `grilling`、`doc-convention`、`domain-modeling`、`github-convention`、`git-convention` |
 | `plan-from-issue` | `grilling`、`git-convention`、`github-convention`、`doc-convention`、`domain-modeling`、`workflow-tier`、`implement-from-issue`、`code-review`、`simplify` |
 | `implement-from-issue` | `git-convention`、`github-convention`、`doc-convention`、`domain-modeling`、`workflow-tier`、`code-review`、`simplify` |
+| `issue-autopilot` | `implement-from-issue`、`git-convention`、`github-convention`、`doc-convention`、`domain-modeling`、`workflow-tier`、`code-review`、`simplify` |
 | `domain-design` | `grilling`、`doc-convention`、`domain-modeling`、`github-convention`、`git-convention` |
 | `code-review` | `doc-convention`、`domain-modeling` |
 | `simplify` | `code-review`、`doc-convention`、`domain-modeling` |
@@ -75,6 +77,9 @@ Claude Code には `.claude/skills/<name>` または `~/.claude/skills/<name>` �
 ## 呼び出し方
 
 Claude Code では `/plan-from-issue 123`、Codex では `$plan-from-issue 123` のように指定する。
+`issue-autopilot` は Claude Code では `/loop 5m /issue-autopilot` で繰り返す。
+PR の承認もスキルに任せるときは `/loop 5m /issue-autopilot --auto-approve` とする。
+Codex では一回の呼び出しで一巡だけ行う。
 本文にある「スキルを読み込む」は、そのスキルの指示を読むことを指す。
 Claude Code では Skill ツールを使い、Codex ではインストール先の `SKILL.md` を読む。
 依存スキルへの相対リンクは、同じスキル配置先に入れたディレクトリを参照する。
