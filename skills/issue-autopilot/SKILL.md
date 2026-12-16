@@ -66,10 +66,18 @@ head: <完全な SHA>
 承認が有効なのは、次をすべて満たすときである。
 
 - `automerge` を最後に付けたイベントの actor がユーザーである。
-  イベントは `gh api repos/{owner}/{repo}/issues/<番号>/events` の `event == "labeled"` かつ `label.name == "automerge"` で読む
-- そのイベントが、最新の「承認待ち」コメントより後である
-- PR の head が、最新の「承認待ち」コメントの SHA と一致する。
-  または `gh pr update-branch` が作ったマージコミットで、第 1 親がその SHA、第 2 親が既定ブランチの祖先である
+  イベントは `gh api --paginate repos/{owner}/{repo}/issues/<番号>/events` の `event == "labeled"` かつ `label.name == "automerge"` で読む。
+  イベントは古い順に 30 件ずつ返るので、`--paginate` が無いと最新のイベントを読み落とす
+- そのイベントの時刻が、最新の「承認待ち」コメントの時刻と同じか後である。
+  時刻は秒単位なので、`--auto-approve` でコメントの直後に付けたラベルは同じ時刻になることがある
+- PR の head が、最新の「承認待ち」コメントの SHA から update-branch だけで進んだものである
+
+**update-branch だけで進んだ head** とは、「承認待ち」の SHA そのものか、head から第 1 親をたどってその SHA に着くまでのコミットがすべて次を満たすものである。
+既定ブランチが何度か進めば update-branch も重なるので、一段に限らない。
+
+- 第 2 親が既定ブランチの祖先である
+- `git rev-parse <コミット>^{tree}` が、`git merge-tree --write-tree <第 1 親> <第 2 親>` の出力の一行目と一致する。
+  親の形だけでは、push できる人がマージに見せかけて承認されていない変更を入れたコミットを作れるためである
 
 `--match-head-commit` だけでは、ラベルを付けた後に誰かが push した差分を防げない。
 承認を SHA に結び付けるのはそのためである。
@@ -154,12 +162,14 @@ gh pr checks <番号> --json name,bucket,link
 | PR の状態 | 扱い |
 | --- | --- |
 | 下書きである | 止まる。implement-from-issue がレビューに出せないと判断した PR である |
+| 「承認待ち」コメントが無い。または head が、最新の「承認待ち」の SHA から update-branch だけで進んだものでない | 止まる。前の一巡が PR を作った後で途切れたか、誰かが push している |
 | `mergeable` が `CONFLICTING` | 止まる |
-| `automerge` が付いているが、承認が有効でない | head が「承認待ち」の SHA とも update-branch のマージコミットとも合わなければ、誰かが push しているので止まる。それ以外（ユーザー以外が付けた、承認待ちより前に付けた）は `automerge` を外し、承認を求め直す旨を PR にコメントして通知する |
+| `automerge` が付いていて、最後に付けた actor がユーザーでない | 止まる |
+| `automerge` が付いていて、最新の「承認待ち」より前に付けた | `automerge` を外し、承認を求め直す旨を PR にコメントして通知する |
 | 検査が `fail` か `cancel` | 下の「CI が落ちたとき」に従う |
 | 検査が `pending` か、一つも無い | 最新の「承認待ち」コメントから 60 分を超えていれば止まる。それ以外は待つ |
 | head が既定ブランチの最新を含まない | `gh pr update-branch <番号>` で取り込み、次の一巡で検査を待つ |
-| 検査がすべて `pass` か `skipping` で、`automerge` が無い | ユーザーの承認を待つ。`--auto-approve` のときは、head が最新の「承認待ち」の SHA と一致すれば `automerge` を付け、次の一巡でマージする |
+| 検査がすべて `pass` か `skipping` で、`automerge` が無い | ユーザーの承認を待つ。`--auto-approve` のときは、最新の「承認待ち」より後に `automerge` を外したイベントが無ければ付け、次の一巡でマージする。外したイベントがあれば、ユーザーがマージを止めるために外した場合に備えて、付け直さずに待つ |
 | 検査がすべて `pass` か `skipping` で、承認が有効 | 下の手順でマージする |
 
 head が既定ブランチの最新を含むかは `git merge-base --is-ancestor origin/<既定ブランチ> <headRefOid>` で確かめる。
