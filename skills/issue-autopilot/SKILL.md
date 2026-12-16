@@ -296,7 +296,7 @@ implement-from-issue の指示のうち、このスキルでは次の三点を�
 1. implement-from-issue の「計画を手に入れる」と「ブランチを切る」を、ループのセッションで行う。
    計画は、ユーザーが書いた「## 実装計画」コメントのうち最新のものとする。
    他の人が後から書いた計画は使わない。
-   計画のコメントが無い軽微の issue は、implement-from-issue に従い計画なしで進める。
+   ユーザーが書いた計画のコメントが無い軽微の issue は、implement-from-issue に従い計画なしで進める。
    ブランチは段 2 で最新にした既定ブランチから切る
 2. 委任の前に、ブランチ名、HEAD、`git status --porcelain --untracked-files=all` の出力を控える
 3. 実装の sub-agent を前景で起動し、implement-from-issue の「コミット単位で実装する」と「完了条件を確かめる」だけを任せる。
