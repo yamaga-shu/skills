@@ -104,6 +104,11 @@ issue の「設計」と「含む」に挙がったものについて、変更�
 
 計画の全文を提示し、ユーザーの承認を得る。承認前に issue に書かない。
 
+issue に `autopilot-ready` が付いているかを `gh issue view <番号> --json labels` で確かめる。
+付いていれば、承認とあわせて、実装を issue-autopilot に任せたままにするかを聞く。
+任せないなら、計画を投稿する前に `gh issue edit <番号> --remove-label autopilot-ready` で外す。
+付いたまま計画を投稿すると、その時点で issue-autopilot が拾う対象になり、後で外すまでの間に着手して二重になることがあるためである。
+
 承認されたら、次の順で issue に残す。本文の受け渡しは github-convention に従いヒアドキュメントで行う。
 
 1. 確認の結果、issue の「決定」「設計」「スコープ」を変えた点があれば、
@@ -117,6 +122,8 @@ issue の「設計」と「含む」に挙がったものについて、変更�
 ## 実装への動線
 
 記録したら、実装をどう進めるかをユーザーに聞く。
+`autopilot-ready` を付けたまま記録したときは聞かず、issue-autopilot が拾う対象になったことを伝えて終える。
+外したときは、issue-autopilot に任せる選択肢を示さない。
 
 - このセッションで進むなら、[implement-from-issue](../implement-from-issue/SKILL.md) の指示を読み込む。その issue 番号を引き継ぐ。
   承認した計画からこのセッションで続け、issue とコードは既に読んでいるので読み直さない
@@ -125,6 +132,3 @@ issue の「設計」と「含む」に挙がったものについて、変更�
   ラベルの意味と、issue-autopilot が拾う条件は issue-autopilot スキルが決める
 - どちらもしないなら、ブランチ名と最初のコミットの件名を示して終える。
   実装は後で `implement-from-issue` スキル（issue 番号を指定）から始められる
-
-issue に `autopilot-ready` が既に付いていれば、issue-autopilot に任せる選択肢は示さず、計画の投稿で issue-autopilot が拾う対象になったことを伝える。
-このセッションで進むなら、二重に着手しないよう `gh issue edit <番号> --remove-label autopilot-ready` で外してから進む。
