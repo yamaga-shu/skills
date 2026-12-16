@@ -150,7 +150,7 @@ git merge --ff-only origin/<既定ブランチ>
 
 ```bash
 gh pr list --state open --label autopilot --json number,url,author,headRefName,headRefOid,baseRefName,isDraft,mergeable,labels
-gh pr checks <番号> --json name,bucket,link
+gh pr checks <番号> --json name,bucket,link,startedAt
 ```
 
 開いている `autopilot` の PR があれば、段 4 に進まずに扱う。
@@ -170,7 +170,7 @@ gh pr checks <番号> --json name,bucket,link
 | `automerge` が付いていて、最後に付けた actor がユーザーでない | 止まる |
 | `automerge` が付いていて、最新の「承認待ち」より前に付けた | `automerge` を外し、承認を求め直す旨を PR にコメントして通知する |
 | 検査が `fail` か `cancel` | 下の「CI が落ちたとき」に従う |
-| 検査が `pending` か、一つも無い | 最新の「承認待ち」コメントから 60 分を超えていれば止まる。それ以外は待つ |
+| 検査が `pending` か、一つも無い | 検査の `startedAt` と head のコミットの日時（`git log -1 --format=%cI <headRefOid>`）のうち、最も新しいものから 60 分を超えていれば止まる。それ以外は待つ。update-branch や再実行の後も検査を待つので、「承認待ち」のコメントからは測らない |
 | head が既定ブランチの最新を含まない | `gh pr update-branch <番号>` で取り込み、次の一巡で検査を待つ |
 | 検査がすべて `pass` か `skipping` で、`automerge` が無い | ユーザーの承認を待つ。`--auto-approve` のときは、最新の「承認待ち」より後に `automerge` を外したイベントが無ければ付け、次の一巡でマージする。外したイベントがあれば、ユーザーがマージを止めるために外した場合に備えて、付け直さずに待つ |
 | 検査がすべて `pass` か `skipping` で、承認が有効 | 下の手順でマージする |
