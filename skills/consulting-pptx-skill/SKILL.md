@@ -19,7 +19,7 @@ description: スライド設計規約 slide-rules.md を核に、経営会議品
 | 8. 最後の確認 | `--phase check`、`snapshot.py` の PDF と画像 |
 | 9. フレッシュアイ・レビュー | `references/content-review-prompt.md` |
 
-- 工程1で足して読むもの：`local/`（git 管理外）の `slide-rules.local.md`・`forbid.txt`・`old-colors.txt`（local が優先。他社の書式で組むときは check_deck に `--brand none`）／テーマが AI・業務の自動化なら `references/jinba-context.md`／PPTX にするなら `--phase pptx`／登壇用ピッチなら `--phase pitch`。
+- 工程1で足して読むもの：`local/` の `slide-rules.local.md`（このリポジトリで配る規約。ほかは git 管理外）・`forbid.txt`・`old-colors.txt`（local が優先。他社の書式で組むときは check_deck に `--brand none`）／テーマが AI・業務の自動化なら `references/jinba-context.md`／PPTX にするなら `--phase pptx`／登壇用ピッチなら `--phase pitch`。
 
 ## 手順
 

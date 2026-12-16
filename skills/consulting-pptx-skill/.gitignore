@@ -14,4 +14,6 @@ skin.json
 # Your organisation's own rules, templates and decks live in local/ (see local/README.md)
 local/*
 !local/README.md
+# yamaga-shu/skills では、どのリポジトリにも効かせる規約だけをここで配る
+!local/slide-rules.local.md
 .gstack/

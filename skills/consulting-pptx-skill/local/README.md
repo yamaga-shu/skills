@@ -1,6 +1,6 @@
 # local/ — 自分の組織用の規約・テンプレを置く場所（git 管理外）
 
-このフォルダの中身は `local/README.md` 以外 `.gitignore` されている。`git pull` で本体を更新しても、ここに置いたものは上書きされない。
+このフォルダの中身は `local/README.md` 以外 `.gitignore` されている。yamaga-shu/skills では、どのリポジトリにも効かせる規約として `slide-rules.local.md` も配っている。`git pull` で本体を更新しても、ここに置いたものは上書きされない。
 
 | ファイル | 役割 | 読まれ方 |
 |---|---|---|
