@@ -60,7 +60,7 @@ Carnot AI Inc. の公式版ではなく、改変版についての問い合わ�
 
 - Codex 向けの `agents/openai.yaml` を足した
 - スキルの README の冒頭に、改変版であることを書いた
-- Google スライドに取り込むと表の罫線が消えるのを防ぐ `scripts/fix_borders.py` を足し、SKILL.md の PPTX の節で使い方を案内した
+- Google スライドに取り込むと表の罫線が消えるのを防ぐ `scripts/fix_borders.py` とそのテストを足し、SKILL.md の PPTX の節で使い方を案内した
 - 顧客に出す資料の規約（Jinba に触れない、制作クレジットを置かない、配色はネイビーを既定にする）を `local/slide-rules.local.md` に置き、`.gitignore` から外して配るようにした
 
 使う前に、入れた先のスキルのディレクトリで `npm run setup` を実行し、`python-pptx`、`Pillow`、poppler（`pdftoppm`）を入れる。
