@@ -2,6 +2,8 @@
 
 このフォルダの中身は `local/README.md` 以外 `.gitignore` されている。`git pull` で本体を更新しても、ここに置いたものは上書きされない。ただし yamaga-shu/skills では、どのリポジトリにも効かせる規約として `slide-rules.local.md` も配っているので、このファイルは本体と同じく更新の対象になる。
 
+`npx skills` の copy で入れた場合は、`npx skills update` がスキルのフォルダを消してから入れ直すので、git 管理外のここのファイルも消える。`templates/` の資料や `forbid.txt` は、控えをスキルの外に置き、更新したら写し直す。
+
 | ファイル | 役割 | 読まれ方 |
 |---|---|---|
 | `slide-rules.local.md` | 自組織の規約（本体 `references/slide-rules.md` への追加・上書き） | スキルは本体の規約を読んだ後にこれを読む。両方に当たる規則はこちらが優先 |
