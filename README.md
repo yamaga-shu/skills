@@ -9,7 +9,7 @@
 | [grill-with-docs](skills/grill-with-docs/SKILL.md) | ユーザーのみ | issue 番号を受け取り、その issue の計画や設計を徹底的にインタビューし、用語集と ADR を書きながら決定を issue に記録する |
 | [plan-from-issue](skills/plan-from-issue/SKILL.md) | ユーザーのみ | issue 番号を受け取り、本文、コメント、コードを読んで、git-convention のコミット単位に沿った実装計画を立て、承認後に issue のコメントに残す。計画を左右する不明点だけを確認する |
 | [implement-from-issue](skills/implement-from-issue/SKILL.md) | モデルとユーザー | issue の実装計画に従って実装し、区分に応じたレビューと簡素化を経て PR を出す |
-| [issue-autopilot](skills/issue-autopilot/SKILL.md) | ユーザーのみ | 実装できる issue（ユーザーが立てて `autopilot-ready` ラベルで任せ、実装計画があるか区分が軽微で、親 issue でなく、先行の issue が閉じ、まだ誰も着手していないもの）のうち番号が最も小さいものを sub-agent に実装させて PR を出し、ユーザーが `automerge` ラベルで承認して CI が通ったらマージする。Claude Code の `/loop` で繰り返す |
+| [issue-autopilot](skills/issue-autopilot/SKILL.md) | ユーザーと、ユーザーが指定した `/loop` | 実装できる issue（ユーザーが立てて `autopilot-ready` ラベルで任せ、実装計画があるか区分が軽微で、親 issue でなく、先行の issue が閉じ、まだ誰も着手していないもの）のうち番号が最も小さいものを sub-agent に実装させて PR を出し、ユーザーが `automerge` ラベルで承認して CI が通ったらマージする。Claude Code の `/loop` で繰り返す |
 | [code-review](skills/code-review/SKILL.md) | モデルとユーザー | 変更、PR、ブランチ、パスの正しさを根拠付きでレビューする。`--fix` を指定した場合だけ修正し検証する |
 | [simplify](skills/simplify/SKILL.md) | モデルとユーザー | 変更コードを4観点で整理し、振る舞いを保って修正と検証を行う |
 | [grilling](skills/grilling/SKILL.md) | モデルとユーザー | 設計ツリーをラウンド単位で質問するインタビューの手順 |
@@ -105,6 +105,7 @@ Claude Code では Skill ツールを使い、Codex ではインストール先�
 
 呼び出し制限は、Claude Code の `disable-model-invocation` と Codex の `agents/openai.yaml` の
 `policy.allow_implicit_invocation` で指定している。
+`issue-autopilot` は Claude Code では `/loop` がモデルを通して呼ぶので `disable-model-invocation` を付けず、使う条件を description に書いている。
 
 `/code-review --fix` または `$code-review --fix` で修正を含むレビューを行う。
 通常のレビューは投稿や修正をしない。
